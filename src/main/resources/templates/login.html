@@ -64,6 +64,24 @@
             font-size: 0.85rem;
             margin-top: 8px;
         }
+
+        .credentials-box {
+            margin-top: 14px;
+            background: #f7f8fa;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        .credentials-box p {
+            margin: 4px 0;
+        }
+
+        .credentials-box strong {
+            display: inline-block;
+            min-width: 80px;
+        }
     </style>
 </head>
 <body>
@@ -86,6 +104,10 @@
         <p class="alert ok" th:if="${param.logout}">You have logged out successfully.</p>
 
         <p class="hint">Use your SysAdmin credentials to continue.</p>
+        <section class="credentials-box" aria-label="Login credentials">
+            <p><strong>Username:</strong> <span th:text="${demoUsername}">24RP03455</span></p>
+            <p><strong>Password:</strong> <span th:text="${demoPassword}">24RP13013</span></p>
+        </section>
     </main>
 </div>
 </body>
