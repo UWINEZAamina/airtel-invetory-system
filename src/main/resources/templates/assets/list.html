@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assets</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h1>IMS</h1>
+        <a th:href="@{/}">Dashboard</a>
+        <a class="active" th:href="@{/assets}">Assets</a>
+        <a th:href="@{/reports}">Reports</a>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <h2>Asset Registry</h2>
+            <a class="btn" th:href="@{/assets/new}">+ Register Asset</a>
+        </header>
+
+        <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <section class="panel">
+            <form method="get" th:action="@{/assets}" class="filters">
+                <input type="text" name="search" placeholder="Search by tag, serial, brand, model, owner" th:value="${search}">
+                <input type="text" name="department" placeholder="Department" th:value="${department}">
+                <select name="deviceType">
+                    <option value="">All Device Types</option>
+                    <option th:each="type : ${deviceTypes}"
+                            th:value="${type}"
+                            th:text="${type}"
+                            th:selected="${selectedDeviceType == type}"></option>
+                </select>
+                <select name="status">
+                    <option value="">All Statuses</option>
+                    <option th:each="s : ${assetStatuses}"
+                            th:value="${s}"
+                            th:text="${s}"
+                            th:selected="${selectedStatus == s}"></option>
+                </select>
+                <button class="btn" type="submit">Filter</button>
+                <a class="btn ghost" th:href="@{/assets}">Reset</a>
+            </form>
+        </section>
+
+        <section class="panel">
+            <table>
+                <thead>
+                <tr>
+                    <th>Asset Tag</th>
+                    <th>Serial Number</th>
+                    <th>Device Type</th>
+                    <th>Department</th>
+                    <th>Owner</th>
+                    <th>Condition</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(assets)}">
+                    <td colspan="8">No assets found.</td>
+                </tr>
+                <tr th:each="asset : ${assets}">
+                    <td th:text="${asset.assetTag}">ATL-001</td>
+                    <td th:text="${asset.serialNumber}">SN-123</td>
+                    <td th:text="${asset.deviceType}">LAPTOP</td>
+                    <td th:text="${asset.department}">IT</td>
+                    <td th:text="${asset.currentOwner}">-</td>
+                    <td th:text="${asset.conditionStatus}">GOOD</td>
+                    <td th:text="${asset.status}">ASSIGNED</td>
+                    <td><a class="btn ghost" th:href="@{/assets/{id}(id=${asset.id})}">View</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

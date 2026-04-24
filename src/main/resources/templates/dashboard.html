@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h1>IMS</h1>
+        <a class="active" th:href="@{/}">Dashboard</a>
+        <a th:href="@{/assets}">Assets</a>
+        <a th:href="@{/reports}">Reports</a>
+        <a th:href="@{/logout}">Logout</a>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <h2>End User Equipment Dashboard</h2>
+            <a class="btn" th:href="@{/assets/new}">+ Register Asset</a>
+        </header>
+
+        <section class="cards">
+            <article class="card">
+                <h3>Total Assets</h3>
+                <p class="metric" th:text="${totalAssets}">0</p>
+            </article>
+            <article class="card" th:each="entry : ${statusCounts}">
+                <h3 th:text="${entry.key}">IN_STOCK</h3>
+                <p class="metric" th:text="${entry.value}">0</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h3>Latest Audit Trail</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Asset Tag</th>
+                    <th>Action</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Department</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(latestMovements)}">
+                    <td colspan="6">No movement history yet.</td>
+                </tr>
+                <tr th:each="movement : ${latestMovements}">
+                    <td th:text="${movement.movementDate}">2026-01-01</td>
+                    <td>
+                        <a th:href="@{/assets/{id}(id=${movement.asset.id})}" th:text="${movement.asset.assetTag}">ATL-001</a>
+                    </td>
+                    <td th:text="${movement.movementType}">REGISTERED</td>
+                    <td th:text="${movement.fromOwner}">-</td>
+                    <td th:text="${movement.toOwner}">-</td>
+                    <td th:text="${movement.toDepartment}">IT</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

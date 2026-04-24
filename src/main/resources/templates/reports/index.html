@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h1>IMS</h1>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/assets}">Assets</a>
+        <a class="active" th:href="@{/reports}">Reports</a>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <h2>Audit and Movement Reports</h2>
+        </header>
+
+        <section class="panel">
+            <form method="get" th:action="@{/reports}" class="filters">
+                <label>From
+                    <input type="date" name="fromDate" th:value="${fromDate}">
+                </label>
+                <label>To
+                    <input type="date" name="toDate" th:value="${toDate}">
+                </label>
+                <label>Department
+                    <input type="text" name="department" th:value="${department}" placeholder="Department">
+                </label>
+                <label>Device Type
+                    <select name="deviceType">
+                        <option value="">All</option>
+                        <option th:each="type : ${deviceTypes}"
+                                th:value="${type}"
+                                th:text="${type}"
+                                th:selected="${selectedDeviceType == type}"></option>
+                    </select>
+                </label>
+                <label>Status
+                    <select name="status">
+                        <option value="">All</option>
+                        <option th:each="s : ${assetStatuses}"
+                                th:value="${s}"
+                                th:text="${s}"
+                                th:selected="${selectedStatus == s}"></option>
+                    </select>
+                </label>
+                <button class="btn" type="submit">Generate</button>
+                <button class="btn ghost" type="submit" th:formaction="@{/reports/export/csv}">Download CSV</button>
+                <a class="btn ghost" th:href="@{/reports}">Reset</a>
+            </form>
+        </section>
+
+        <section class="panel">
+            <table>
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Asset Tag</th>
+                    <th>Type</th>
+                    <th>Movement</th>
+                    <th>From Owner</th>
+                    <th>To Owner</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(movements)}">
+                    <td colspan="8">No records matched your report filters.</td>
+                </tr>
+                <tr th:each="movement : ${movements}">
+                    <td th:text="${movement.movementDate}">2026-01-01</td>
+                    <td>
+                        <a th:href="@{/assets/{id}(id=${movement.asset.id})}" th:text="${movement.asset.assetTag}">ATL-001</a>
+                    </td>
+                    <td th:text="${movement.asset.deviceType}">LAPTOP</td>
+                    <td th:text="${movement.movementType}">ASSIGNED</td>
+                    <td th:text="${movement.fromOwner}">-</td>
+                    <td th:text="${movement.toOwner}">-</td>
+                    <td th:text="${movement.toDepartment}">IT</td>
+                    <td th:text="${movement.asset.status}">ASSIGNED</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

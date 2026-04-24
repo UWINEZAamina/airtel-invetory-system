@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Edit Asset' : 'Register Asset'">Asset Form</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h1>IMS</h1>
+        <a th:href="@{/}">Dashboard</a>
+        <a class="active" th:href="@{/assets}">Assets</a>
+        <a th:href="@{/reports}">Reports</a>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <h2 th:text="${isEdit} ? 'Edit Asset' : 'Register New Asset'"></h2>
+            <a class="btn ghost" th:href="@{/assets}">Back to Assets</a>
+        </header>
+
+        <section class="panel">
+            <div class="error" th:if="${#fields.hasGlobalErrors()}" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+            <form th:object="${assetForm}"
+                  th:action="${isEdit} ? @{/assets/{id}/edit(id=${asset.id})} : @{/assets}"
+                  method="post"
+                  class="grid-form">
+
+                <label>Asset Tag
+                    <input type="text" th:field="*{assetTag}">
+                    <span class="error" th:if="${#fields.hasErrors('assetTag')}" th:errors="*{assetTag}"></span>
+                </label>
+
+                <label>Serial Number
+                    <input type="text" th:field="*{serialNumber}">
+                    <span class="error" th:if="${#fields.hasErrors('serialNumber')}" th:errors="*{serialNumber}"></span>
+                </label>
+
+                <label>Brand
+                    <input type="text" th:field="*{brand}">
+                    <span class="error" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></span>
+                </label>
+
+                <label>Model
+                    <input type="text" th:field="*{model}">
+                    <span class="error" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></span>
+                </label>
+
+                <label>Device Type
+                    <select th:field="*{deviceType}">
+                        <option value="">Select type</option>
+                        <option th:each="type : ${deviceTypes}" th:value="${type}" th:text="${type}"></option>
+                    </select>
+                </label>
+
+                <label>CPU
+                    <input type="text" th:field="*{cpu}">
+                </label>
+
+                <label>RAM (GB)
+                    <input type="number" th:field="*{ramGb}">
+                </label>
+
+                <label>Storage (GB)
+                    <input type="number" th:field="*{storageGb}">
+                </label>
+
+                <label>OS Version
+                    <input type="text" th:field="*{osVersion}">
+                </label>
+
+                <label>Department
+                    <input type="text" th:field="*{department}">
+                    <span class="error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+                </label>
+
+                <label>Current Owner
+                    <input type="text" th:field="*{currentOwner}">
+                </label>
+
+                <label>Condition
+                    <select th:field="*{conditionStatus}">
+                        <option th:each="condition : ${assetConditions}" th:value="${condition}" th:text="${condition}"></option>
+                    </select>
+                </label>
+
+                <label>Status
+                    <select th:field="*{status}">
+                        <option th:each="status : ${assetStatuses}" th:value="${status}" th:text="${status}"></option>
+                    </select>
+                </label>
+
+                <label>Purchase Date
+                    <input type="date" th:field="*{purchaseDate}">
+                </label>
+
+                <label class="full">Notes
+                    <textarea th:field="*{notes}" rows="4"></textarea>
+                </label>
+
+                <div class="actions full">
+                    <button class="btn" type="submit" th:text="${isEdit} ? 'Save Changes' : 'Register Asset'"></button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

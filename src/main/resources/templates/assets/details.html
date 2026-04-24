@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Details</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h1>IMS</h1>
+        <a th:href="@{/}">Dashboard</a>
+        <a class="active" th:href="@{/assets}">Assets</a>
+        <a th:href="@{/reports}">Reports</a>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <h2>Asset Profile: <span th:text="${asset.assetTag}">ATL-001</span></h2>
+            <div class="row">
+                <a class="btn ghost" th:href="@{/assets}">Back</a>
+                <a class="btn" th:href="@{/assets/{id}/edit(id=${asset.id})}">Edit Asset</a>
+                <form method="post" th:action="@{/assets/{id}/delete(id=${asset.id})}" onsubmit="return confirm('Delete this asset and its history?');">
+                    <button class="btn danger" type="submit">Delete Asset</button>
+                </form>
+            </div>
+        </header>
+
+        <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <section class="panel two-col">
+            <article>
+                <h3>Device Information</h3>
+                <dl>
+                    <dt>Serial Number</dt><dd th:text="${asset.serialNumber}">SN-1</dd>
+                    <dt>Brand</dt><dd th:text="${asset.brand}">Dell</dd>
+                    <dt>Model</dt><dd th:text="${asset.model}">Latitude</dd>
+                    <dt>Type</dt><dd th:text="${asset.deviceType}">LAPTOP</dd>
+                    <dt>CPU</dt><dd th:text="${asset.cpu}">Core i5</dd>
+                    <dt>RAM</dt><dd th:text="${asset.ramGb} + ' GB'">16 GB</dd>
+                    <dt>Storage</dt><dd th:text="${asset.storageGb} + ' GB'">512 GB</dd>
+                    <dt>OS</dt><dd th:text="${asset.osVersion}">Windows 11</dd>
+                </dl>
+            </article>
+
+            <article>
+                <h3>Ownership and Status</h3>
+                <dl>
+                    <dt>Department</dt><dd th:text="${asset.department}">IT</dd>
+                    <dt>Current Owner</dt><dd th:text="${asset.currentOwner}">-</dd>
+                    <dt>Condition</dt><dd th:text="${asset.conditionStatus}">GOOD</dd>
+                    <dt>Status</dt><dd th:text="${asset.status}">IN_STOCK</dd>
+                    <dt>Purchase Date</dt><dd th:text="${asset.purchaseDate}">2026-01-01</dd>
+                    <dt>Notes</dt><dd th:text="${asset.notes}">-</dd>
+                </dl>
+            </article>
+        </section>
+
+        <section class="panel three-col">
+            <article>
+                <h3>Assign Equipment</h3>
+                <form method="post" th:action="@{/assets/{id}/assign(id=${asset.id})}" th:object="${assignForm}">
+                    <label>Owner
+                        <input type="text" th:field="*{owner}" required>
+                    </label>
+                    <label>Department
+                        <input type="text" th:field="*{department}" required>
+                    </label>
+                    <label>Notes
+                        <textarea th:field="*{notes}" rows="3"></textarea>
+                    </label>
+                    <button class="btn" type="submit">Assign</button>
+                </form>
+            </article>
+
+            <article>
+                <h3>Return to Stock</h3>
+                <form method="post" th:action="@{/assets/{id}/return(id=${asset.id})}" th:object="${returnForm}">
+                    <label>Condition After Return
+                        <select th:field="*{conditionStatus}" required>
+                            <option value="">Select condition</option>
+                            <option th:each="condition : ${assetConditions}" th:value="${condition}" th:text="${condition}"></option>
+                        </select>
+                    </label>
+                    <label>Notes
+                        <textarea th:field="*{notes}" rows="3"></textarea>
+                    </label>
+                    <button class="btn" type="submit">Return</button>
+                </form>
+            </article>
+
+            <article>
+                <h3>Update Condition</h3>
+                <form method="post" th:action="@{/assets/{id}/condition(id=${asset.id})}" th:object="${conditionForm}">
+                    <label>Current Condition
+                        <select th:field="*{conditionStatus}" required>
+                            <option value="">Select condition</option>
+                            <option th:each="condition : ${assetConditions}" th:value="${condition}" th:text="${condition}"></option>
+                        </select>
+                    </label>
+                    <label>Notes
+                        <textarea th:field="*{notes}" rows="3"></textarea>
+                    </label>
+                    <button class="btn" type="submit">Update Condition</button>
+                </form>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
